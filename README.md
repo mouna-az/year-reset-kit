@@ -13,6 +13,8 @@ There's also **▶ Play my reset**, a short animated story of your year that you
 
 It's free.
 
+**Open it online, nothing to install:** https://mouna-az.github.io/year-reset-kit/year-reset.html (it saves in your browser).
+
 ## Option 1: just open it (2 minutes)
 1. Download this folder (green **Code** button → **Download ZIP**) and unzip it.
 2. Double-click **`year-reset.html`**. It opens in your browser.
