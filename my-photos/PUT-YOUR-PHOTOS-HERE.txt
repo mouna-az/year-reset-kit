@@ -1,0 +1,7 @@
+Put the pictures for your vision board in this folder (JPG or PNG).
+
+Idea: save 10 to 20 pictures you love from Pinterest, then drop them here
+BEFORE you paste the message from PROMPT.md in the Claude app.
+
+Only opening year-reset.html in your browser? You don't need this folder:
+click "+ Photos" on the Vision board page and pick your pictures.

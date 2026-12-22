@@ -412,6 +412,7 @@ nav{display:flex;overflow-x:auto;gap:4px}nav a{flex:none;white-space:nowrap;padd
     </div>
   </div>
   <form class="qform" id="qform"><input id="qText" placeholder="Calm is a superpower" style="flex:2;min-width:220px" aria-label="Quote"><input id="qBy" placeholder="who said it (optional)" style="flex:1;min-width:160px" aria-label="Author"><button class="btn solid">Pin it</button></form>
+  <p id="photoTip" hidden style="margin:0 0 16px;padding:12px 16px;border-radius:14px;background:#fff;box-shadow:var(--shadow)">✦ <b>Add your pictures:</b> save the ones you love from Pinterest to your phone or computer, then click <b>+ Photos</b> to put them on your board.</p>
   <div class="board rise" id="board" style="animation-delay:.1s"></div>
   <div class="sample">Drag anything around. Double-click a quote or a caption to write on it.</div>
 </section>
@@ -643,7 +644,8 @@ function sizeBoard(n){n=n??S.pins.length;const cols=n>12?5:4,W=board.clientWidth
 addEventListener('resize',()=>{if(!matchMedia('(max-width:820px)').matches)sizeBoard()});
 function renderBoard(enter){const ps=S.pins.filter(p=>p.kind==='quote'||safeSrc(p.src)).sort((a,b)=>(a.z||0)-(b.z||0));maxZ=Math.max(1,...ps.map(p=>p.z||1));
   sizeBoard(ps.length);
-  board.innerHTML=ps.length?ps.map((p,i)=>pinHtml(p,enter,i)).join(''):`<div class="empty"><div><div class="hand" style="font-size:30px">your board is waiting ✦</div><div>Add photos that feel like ${esc(S.main.to)}, and a few words to live by.</div></div></div>`;renderSteps()}
+  document.getElementById('photoTip').hidden=ps.some(p=>p.kind!=='quote');
+  board.innerHTML=ps.length?ps.map((p,i)=>pinHtml(p,enter,i)).join(''):`<div class="empty"><div><div class="hand" style="font-size:30px">your board is waiting ✦</div><div>Save the Pinterest pictures that feel like ${esc(S.main.to)}, then add them here with <b>+ Photos</b>. Add a few words to live by too.</div></div></div>`;renderSteps()}
 function scatter(i,n){const cols=n>12?5:4,rows=Math.max(1,Math.ceil(n/cols)),cx=i%cols,cy=Math.floor(i/cols),cw=98/cols;return{x:+(1+cx*cw+Math.random()*Math.max(1,cw-20)).toFixed(2),y:+(1.5+cy*(96/rows)+Math.random()*3).toFixed(2),r:+(Math.random()*10-5).toFixed(1)}}
 let drag=null;
 board.addEventListener('pointerdown',e=>{const el=e.target.closest('.pin');if(!el||e.target.closest('button')||e.target.isContentEditable||innerWidth<=820)return;const p=S.pins.find(x=>x.id===el.dataset.id);if(!p)return;
